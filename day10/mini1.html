@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Click Counter App</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 50px; }
+    button { padding: 10px 20px; font-size: 18px; margin: 10px; cursor: pointer; }
+    #countDisplay { font-size: 24px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+  <h2> Click Counter App</h2>
+  <button id="clickBtn">Click Me!</button>
+  <button id="resetBtn">Reset</button>
+
+  <div id="countDisplay">Count: 0</div>
+
+  <script>
+    let count = 0;
+    const countDisplay = document.getElementById('countDisplay');
+    const clickBtn = document.getElementById('clickBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    clickBtn.addEventListener('click', () => {
+      count++;
+      countDisplay.textContent = `Count: ${count}`;
+    });
+
+    resetBtn.addEventListener('click', () => {
+      count = 0;
+      countDisplay.textContent = `Count: ${count}`;
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Real-Time Key Logger</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    input { width: 300px; padding: 10px; font-size: 16px; }
+    .output { margin-top: 20px; }
+    .output p { margin: 5px 0; }
+  </style>
+</head>
+<body>
+
+  <h2> Real-Time Key Logger</h2>
+  <input type="text" id="keyInput" placeholder="Type something..." />
+
+  <div class="output">
+    <p><strong>Last Key Pressed:</strong> <span id="lastKey">None</span></p>
+    <p><strong>All Keys Pressed:</strong></p>
+    <ul id="keyList"></ul>
+  </div>
+
+  <script>
+    const inputField = document.getElementById('keyInput');
+    const lastKeySpan = document.getElementById('lastKey');
+    const keyList = document.getElementById('keyList');
+
+    inputField.addEventListener('keydown', (event) => {
+      const key = event.key;
+      lastKeySpan.textContent = key;
+
+      const listItem = document.createElement('li');
+      listItem.textContent = key;
+      keyList.appendChild(listItem);
+    });
+  </script>
+
+</body>
+</html>
